@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "repoRoot": "benchmarks/fixtures/sample-vulnerable-api",
+  "mode": "staged",
+  "durationMs": 248,
+  "filesIndexed": 4,
+  "contextFilesRead": 4,
+  "gateAction": "BLOCK",
+  "warnings": [],
+  "findings": [
+    {
+      "id": "PG-MOCK-001",
+      "cwe": "CWE-89",
+      "title": "SQL Injection via unvalidated sortBy parameter on unauthenticated route",
+      "severity": "CRITICAL",
+      "cvssScore": 9.1,
+      "cvssVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "status": "newly_introduced",
+      "filePath": "src/db/reportQueries.ts",
+      "startLine": 5,
+      "endLine": 8,
+      "symbolName": "getOrdersReport",
+      "astHash": "mock-ast-hash-sqli-001",
+      "attackPath": [
+        {
+          "kind": "route",
+          "label": "GET /api/reports [NO AUTH]",
+          "filePath": "src/app.ts",
+          "line": 7
+        },
+        {
+          "kind": "call",
+          "label": "reportsHandler -> getOrdersReport(userId, sortBy)",
+          "filePath": "src/routes/reports.ts",
+          "line": 6
+        },
+        {
+          "kind": "sink",
+          "label": "db.rawQuery(`... ORDER BY ${sortCol}`)",
+          "filePath": "src/db/reportQueries.ts",
+          "line": 6
+        }
+      ],
+      "evidence": [
+        "Route mounted before requireAuth middleware in src/app.ts",
+        "req.query.sortBy flows into interpolated SQL template literal"
+      ],
+      "contextTrace": [
+        { "filePath": "src/db/reportQueries.ts", "reason": "staged diff target", "depth": 0 },
+        { "filePath": "src/routes/reports.ts", "reason": "direct caller passing req.query.sortBy", "depth": 1 },
+        { "filePath": "src/app.ts", "reason": "router mount & auth middleware ordering", "depth": 2 }
+      ],
+      "gateAction": "BLOCK",
+      "remediationHint": "Validate sortCol against an explicit allow-list map and mount requireAuth before /api/reports."
+    }
+  ]
+}

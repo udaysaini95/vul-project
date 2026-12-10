@@ -1,0 +1,27 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# ProofGate local runtime cache & ephemeral worktrees
+.proofgate/cache.json
+.proofgate/worktrees/
+*.tmp
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+
+# Logs & OS files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Cloned benchmark target repos
+benchmarks/corpus/
