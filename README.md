@@ -2,7 +2,6 @@
 
 **Deterministic Context-Aware Security Gate & Exploit-Verified Remediation Platform** for JavaScript and TypeScript backends (Express & Next.js App Router).
 
-- Full specification & 2-person parallel roadmap: [`docs/PRD.md`](./docs/PRD.md)
 - Local Postgres + Redis stack: `docker compose up -d`
 
 ## Quick Start (After Cloning)
