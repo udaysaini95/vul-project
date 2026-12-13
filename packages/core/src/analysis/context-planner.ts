@@ -125,8 +125,9 @@ export function planAnalysisContext(
     );
 
     if (!diffRes.ok) {
-        if (diffRes.warning) warnings.push(diffRes.warning);
-        return planAnalysisContext(ctx, callGraph, { ...options, mode: "full" });
+        const fallback = planAnalysisContext(ctx, callGraph, { ...options, mode: "full" });
+        if (diffRes.warning) fallback.warnings.unshift(diffRes.warning);
+        return fallback;
     }
 
     const changedLinesByFile = parseUnifiedDiff(diffRes.diffText);
