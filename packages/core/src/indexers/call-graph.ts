@@ -54,6 +54,15 @@ function getFunctionName(node: ts.FunctionLikeDeclarationBase, line: number): st
     }
     if (
         (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) &&
+        ts.isBinaryExpression(node.parent) &&
+        node.parent.operatorToken.kind === ts.SyntaxKind.EqualsToken &&
+        ts.isPropertyAccessExpression(node.parent.left)
+    ) {
+        return node.parent.left.name.text;
+    }
+
+    if (
+        (ts.isArrowFunction(node) || ts.isFunctionExpression(node)) &&
         ts.isPropertyAssignment(node.parent)
     ) {
         return node.parent.name.getText();

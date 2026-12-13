@@ -89,6 +89,21 @@ export function matchSinkRule(
         lower.endsWith(".updateone") ||
         lower.endsWith(".deleteone")
     ) {
+        const arg0 = call.arguments[0] ? unwrapExpression(call.arguments[0]) : undefined;
+        // Ignore Array.prototype.find(fn) callbacks
+        if (arg0 && (ts.isArrowFunction(arg0) || ts.isFunctionExpression(arg0))) {
+            return null;
+        }
+        // Ignore Sequelize `{ where: { ... } }` parameterized queries
+        if (
+            arg0 &&
+            ts.isObjectLiteralExpression(arg0) &&
+            arg0.properties.some(
+                (p) => ts.isPropertyAssignment(p) && p.name.getText(sf).toLowerCase() === "where",
+            )
+        ) {
+            return null;
+        }
         return { cwe: "CWE-943", category: "nosqli", callee, vulnerableArgIndices: [0] };
     }
     if (
@@ -103,10 +118,16 @@ export function matchSinkRule(
     if (
         lower === "exec" ||
         lower === "execsync" ||
-        lower.endsWith(".exec") ||
+        lower.endsWith("child_process.exec") ||
         lower.endsWith(".execsync") ||
-        lower === "eval"
+        lower === "eval" ||
+        lower.endsWith(".eval")
     ) {
+        const arg0 = call.arguments[0] ? unwrapExpression(call.arguments[0]) : undefined;
+        // Ignore Promise/Mongoose `.exec(cb)` callbacks
+        if (arg0 && (ts.isArrowFunction(arg0) || ts.isFunctionExpression(arg0))) {
+            return null;
+        }
         return { cwe: "CWE-78", category: "cmd_exec", callee, vulnerableArgIndices: [0] };
     }
     if (

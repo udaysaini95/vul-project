@@ -58,3 +58,35 @@ test("clears taint on sanitizer and propagates return-value taint across wrapper
         fs.rmSync(tmpDir, { recursive: true, force: true });
     }
 });
+
+test("ignores Array.find and Sequelize { where } while catching mathjs.eval CWE-78", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "proofgate-fp-"));
+    try {
+        fs.writeFileSync(
+            path.join(tmpDir, "fp.ts"),
+            `declare const items: any[];
+       declare const db: { Product: { find: (q: any) => void } };
+       declare const mathjs: { eval: (expr: string) => any };
+
+       export function safeFilters(req: any) {
+         const hit = items.find((x: any) => x.id === req.params.id);
+         db.Product.find({ where: { id: req.query.id } });
+         return hit;
+       }
+
+       export function unsafeCalc(req: any) {
+         return mathjs.eval(req.body.eqn);
+       }`,
+        );
+
+        const ctx = createResilientProgram(tmpDir);
+        const graph = buildCallGraph(ctx);
+        const { findings } = runBottomUpTaintAnalysis(ctx, graph);
+
+        assert.equal(findings.length, 1);
+        assert.equal(findings[0]!.cwe, "CWE-78");
+        assert.equal(findings[0]!.sinkCallee, "mathjs.eval");
+    } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+});

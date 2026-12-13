@@ -37,6 +37,9 @@ const PUBLIC_ROUTE_ALLOWLIST = [
     "/signin",
     "/signup",
     "/register",
+    "/forgot",
+    "/reset",
+    "/logout",
     "/webhook",
     "/public",
 ];
