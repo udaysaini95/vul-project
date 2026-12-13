@@ -29,7 +29,8 @@ export * from "./analysis/rules/hygiene-rules.js";
 export * from "./cache/ast-cache.js";
 export * from "./memory/ast-normalizer.js";
 export * from "./memory/decision-store.js";
-
+export * from "./reporters/sarif.js";
+export * from "./reporters/markdown.js";
 export interface AnalyzeOptions {
   repoRoot: string;
   mode: "full" | "staged" | "pr_diff";
