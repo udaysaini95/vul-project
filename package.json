@@ -8,7 +8,9 @@
     "typecheck": "pnpm -r --workspace-concurrency=1 typecheck",
     "test": "pnpm -r --workspace-concurrency=1 test",
     "infra:up": "docker compose up -d",
-    "infra:down": "docker compose down"
+    "infra:down": "docker compose down",
+    "test:resilience": "node --test tests/resilience/*.test.mjs",
+    "bench": "node benchmarks/run-benchmarks.mjs"
   },
   "devDependencies": {
     "typescript": "^5.7.3"

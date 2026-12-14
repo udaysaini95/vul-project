@@ -5,19 +5,19 @@
       "contentHash": "e9bd2d0f8600b71222ace21f9ab73752580998f445d428588fd65506d5b77e70",
       "routeCount": 0,
       "functionCount": 3,
-      "updatedAt": "2026-12-13T18:32:56.524Z"
+      "updatedAt": "2026-12-14T11:07:54.882Z"
     },
     "src/db/reportQueries.ts": {
       "contentHash": "6dd114394f097eab41c35916b288224a69b9635513257a003b8d305cc15a6cf2",
       "routeCount": 0,
       "functionCount": 2,
-      "updatedAt": "2026-12-13T18:32:56.525Z"
+      "updatedAt": "2026-12-14T11:07:54.883Z"
     },
     "src/routes/reports.ts": {
       "contentHash": "c254bb3a5e98f49caac16ee34b418d5860ff394233f2636b7e9706035aad59e7",
       "routeCount": 0,
       "functionCount": 1,
-      "updatedAt": "2026-12-13T18:32:56.525Z"
+      "updatedAt": "2026-12-14T11:07:54.883Z"
     }
   }
 }
